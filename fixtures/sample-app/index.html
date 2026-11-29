@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+    <link href="./styles.css" rel="stylesheet">
+    <title>Notes</title>
+  </head>
+  <body>
+    <main>
+      <h1>Notes</h1>
+      <form id="note-form">
+        <label for="title">Title</label>
+        <input id="title" type="text" autocomplete="off">
+        <label for="body">Note</label>
+        <textarea id="body" rows="4"></textarea>
+        <button type="submit">Add note</button>
+      </form>
+      <h2>Saved notes</h2>
+      <p id="empty">No notes yet.</p>
+      <ul id="notes" aria-label="Saved notes"></ul>
+    </main>
+    <footer>Electron <span id="electron-version"></span></footer>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "rvdder-splash-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An Electron app that shows a splash window, then replaces it with its main window",
+  "main": "main.js"
+}

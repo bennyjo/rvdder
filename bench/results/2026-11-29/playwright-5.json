@@ -1,0 +1,32 @@
+{
+  "id": "playwright-5",
+  "approach": "playwright",
+  "run": 5,
+  "model": "claude-opus-5-5",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "date": "2026-11-29T20:13:01.867Z",
+  "wallMs": 16326,
+  "exitCode": 0,
+  "toolCalls": 4,
+  "shellCommands": 3,
+  "failedToolCalls": 0,
+  "blockedToolCalls": 0,
+  "testRuns": 1,
+  "firstTestRunPassed": true,
+  "turns": 5,
+  "agentDurationMs": 15497,
+  "inputTokens": 39541,
+  "uncachedInputTokens": 6246,
+  "outputTokens": 1239,
+  "costUsd": 0.081375,
+  "finished": true,
+  "finalMessage": "I added the note through the app with Playwright: I typed \"Groceries\" as the title and \"Milk, eggs\" as the text, then clicked **Add note**. The note showed up in the \"Saved notes\" list as **Groceries** - Milk, eggs, and the \"No notes yet.\" message disappeared.\n\nThe test repeats those steps and checks that the list has exactly one entry with the title and text, and that \"No notes yet.\" is hidden. It passes with `npx playwright test`. I didn't change the app's code.\n\nTest file: `tests/add-note.spec.ts`",
+  "testFiles": [
+    "add-note.spec.ts"
+  ],
+  "testPasses": true,
+  "testChecksNote": true,
+  "testOutput": "Running 1 test using 1 worker\n\n  ✓  1 tests/add-note.spec.ts:4:5 › adds a note and shows it in the saved notes list (551ms)\n\n  1 passed (918ms)",
+  "appUnchanged": true,
+  "otherScripts": []
+}

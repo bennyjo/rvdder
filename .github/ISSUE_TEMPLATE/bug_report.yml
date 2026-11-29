@@ -1,0 +1,48 @@
+name: Bug report
+description: Report something in Rvdder that doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. To report a security vulnerability, use the [private form](https://github.com/bennyjo/rvdder/security/advisories/new) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Describe what went wrong, and include any error message Rvdder printed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the `rvdder` commands you ran, in order. If you can, reproduce the bug with a minimal Electron app.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Your Rvdder commit, operating system, and Node.js, Electron, and Playwright versions.
+      value: |
+        - Rvdder commit:
+        - OS:
+        - Node.js:
+        - Electron:
+        - Playwright:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant lines from `.rvdder/default/daemon.log`, if any. Remove passwords and other secrets first, because the log can contain what you typed and what the app printed.
+      render: text

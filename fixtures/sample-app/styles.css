@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1f2328;
+  background: #ffffff;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  padding: 6px 8px;
+}
+
+button {
+  justify-self: start;
+}
+
+footer {
+  padding: 0 16px 16px;
+  color: #59636e;
+  font-size: 0.875em;
+  text-align: center;
+}
