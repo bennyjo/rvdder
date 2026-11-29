@@ -39,8 +39,8 @@ jobs:
         include:
           # The lowest Node.js version that package.json supports.
           - os: ubuntu-latest
-            node: 22.12.0
-            name_suffix: ', Node.js 22.12.0'
+            node: 22.13.0
+            name_suffix: ', Node.js 22.13.0'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
