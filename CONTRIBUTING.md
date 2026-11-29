@@ -32,8 +32,9 @@ Agreeing on the approach before you write code saves you from reworking a pull r
    The Development section of the [README](README.md) lists the commands.
 1. Open a pull request against `main` and fill in the template.
 
-CI runs the typecheck, lint, and test jobs on every pull request.
-Pull requests run the tests on Ubuntu only. The maintainer starts macOS and Windows runs manually. The Windows job has known failures in app recovery, which the README lists.
+CI runs the typecheck, lint, and test jobs on every pull request and on every push to `main`.
+The test job runs on Ubuntu, macOS, and Windows with Node.js 24, and on Ubuntu with Node.js 22.13, the lowest version that Rvdder supports.
+On Windows, the tests for app recovery are skipped, because that behavior doesn't work there yet. The README lists these cases.
 The maintainer reviews each pull request, and merges it once the checks pass.
 
 ## Commit messages

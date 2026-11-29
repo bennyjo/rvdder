@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -29,19 +29,25 @@ jobs:
       - run: npm run lint
 
   test:
-    name: Test (${{ matrix.os }})
+    # The branch rule requires the check "Test (ubuntu-latest)", so the Node.js 24 jobs keep the OS-only name.
+    name: Test (${{ matrix.os }}${{ matrix.name_suffix }})
     strategy:
       fail-fast: false
       matrix:
-        # Pull requests run on Ubuntu only. A manual run adds macOS and Windows.
-        os: ${{ github.event_name == 'workflow_dispatch' && fromJSON('["ubuntu-latest", "macos-latest", "windows-latest"]') || fromJSON('["ubuntu-latest"]') }}
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [24]
+        include:
+          # The lowest Node.js version that package.json supports.
+          - os: ubuntu-latest
+            node: 22.13.0
+            name_suffix: ', Node.js 22.13.0'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
       - run: npx install-electron --no
@@ -55,6 +61,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: test-results-${{ matrix.os }}
+          name: test-results-${{ matrix.os }}-node-${{ matrix.node }}
           path: test-results/
           retention-days: 7

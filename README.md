@@ -70,7 +70,7 @@ These tools also let an agent drive an Electron app, as of November 2026:
 
 ## Requirements
 
-- Node.js 22.12 or later.
+- Node.js 22.13 or later.
 - `playwright-core` 1.x, from 1.64, which drives the app.
 - `@playwright/test` 1.x, from 1.64, which runs exported specs. It includes `playwright-core`.
 - `electron`, installed in your project, to replay exported specs.
