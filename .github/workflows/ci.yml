@@ -29,7 +29,8 @@ jobs:
       - run: npm run lint
 
   test:
-    name: Test (${{ matrix.os }}, Node.js ${{ matrix.node }})
+    # The branch rule requires the check "Test (ubuntu-latest)", so the Node.js 24 jobs keep the OS-only name.
+    name: Test (${{ matrix.os }}${{ matrix.name_suffix }})
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +40,7 @@ jobs:
           # The lowest Node.js version that package.json supports.
           - os: ubuntu-latest
             node: 22.12.0
+            name_suffix: ', Node.js 22.12.0'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
