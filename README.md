@@ -58,7 +58,7 @@ Five runs per approach are too few to show that this difference in first test ru
 In all five Rvdder runs, the agent also read some of the app's source code.
 Part of Rvdder's extra input comes from its documentation, which its prompt includes.
 The benchmark doesn't cover a larger app, whose source code an agent can't read in full.
-It also compares Rvdder with a plain Playwright script, not with Playwright's CLI, which also prints a codegen locator for each action but needs the app started with a debugging port.
+It compares Rvdder only with a plain Playwright script, not with Playwright's CLI, which prints a codegen locator for each action too but needs the app started with a debugging port.
 
 ### Other tools
 
@@ -337,11 +337,13 @@ npm run build
 npm run typecheck
 npm run lint
 npm test            # builds, then runs the tests with @playwright/test
+npm run test:bench  # unit-tests the benchmark harness, without starting an app
 ```
 
 On Linux without a display, run the tests under `xvfb-run`.
 The test apps that open windows show them without taking focus and stay out of the macOS Dock, so you can keep working while the tests run.
 A new test app does the same: in `tests/cli.spec.ts`, start its main process with `quietApp` and open its windows with `openWindow()`.
+To measure how a change affects agents that use Rvdder, run the benchmark in [`bench/`](bench/README.md).
 The `fixtures/splash-app` app shows a splash window, then replaces it with its main window after 5 seconds.
 The sample app in `fixtures/sample-app` starts from [`electron/minimal-repro`](https://github.com/electron/minimal-repro), which is dedicated to the public domain under CC0-1.0.
 

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+    <link href="./styles.css" rel="stylesheet">
+    <title>Preferences</title>
+  </head>
+  <body>
+    <main>
+      <h1>Preferences</h1>
+      <form id="preferences-form">
+        <label for="display-name">Display name</label>
+        <input id="display-name" type="text" autocomplete="off">
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </main>
+    <script src="./preferences.js"></script>
+  </body>
+</html>

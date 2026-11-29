@@ -1,0 +1,7 @@
+{
+  "name": "rvdder-preferences-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An Electron app whose main window opens a second window for its preferences",
+  "main": "main.js"
+}

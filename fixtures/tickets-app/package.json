@@ -1,0 +1,7 @@
+{
+  "name": "rvdder-tickets-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A one-window Electron app with a support-ticket form that has a select and a checkbox",
+  "main": "main.js"
+}

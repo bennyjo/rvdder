@@ -16,6 +16,10 @@ WORKDIR /opt/project
 COPY bench/project/package.json ./
 RUN npm install --no-audit --no-fund && npx install-electron --no
 
+# Playwright's CLI, as the command name that its agent skill uses. It's the CLI that comes with the project's Playwright.
+RUN printf '#!/bin/sh\nexec /opt/project/node_modules/.bin/playwright cli "$@"\n' > /usr/local/bin/playwright-cli \
+  && chmod +x /usr/local/bin/playwright-cli
+
 # Electron's sandbox helper must be owned by root and setuid to run as the node user in a container.
 RUN for f in /opt/rvdder/node_modules/electron/dist/chrome-sandbox /opt/project/node_modules/electron/dist/chrome-sandbox; do \
       chown root:root "$f" && chmod 4755 "$f"; \

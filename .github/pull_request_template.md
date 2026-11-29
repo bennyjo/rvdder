@@ -11,3 +11,4 @@
 - [ ] Build, typecheck, lint, and tests pass locally.
 - [ ] Tests cover the change.
 - [ ] The README is updated if the change affects how people use Rvdder.
+- [ ] If the change affects what an agent sees or does with Rvdder, the benchmark's `summary.md` tables are in "How you tested it".
