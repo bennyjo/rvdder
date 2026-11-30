@@ -39,7 +39,7 @@ test('each approach gets its own documentation', () => {
   const [playwright, cli, rvdder] = approaches.map(approach => prompt('notes', approach, '/w'));
   assert.match(playwright, /_electron/);
   assert.match(cli, /playwright-cli attach --cdp=http:\/\/127\.0\.0\.1:9222/);
-  assert.match(cli, /docker exec -d -w \/w bench npx electron --remote-debugging-port=9222 app/);
+  assert.match(cli, /docker exec -d -w \/w bench npx electron --no-sandbox --remote-debugging-port=9222 app/);
   assert.match(cli, /Playwright 1\.\d+\.\d+/);
   assert.ok(cli.includes(playwrightCliDocs()));
   assert.doesNotMatch(cli, /^---\nname: playwright-cli/m);
