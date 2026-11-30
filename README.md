@@ -50,17 +50,19 @@ The [`bench/`](bench/) folder has the method, the script to run it again, and th
 | First test run passes | 12 of 15 | 8 of 15 | 15 of 15 |
 | Final test passes in a fresh container | 14 of 15 | 15 of 15 | 15 of 15 |
 
-Compared with Playwright's CLI, Rvdder's median round took about 22% less time, cost about 29% less, and read about 30% fewer input tokens.
-Playwright's CLI can't launch the app, so its agent started the app with a debugging port and had to stop it again before running the test.
+Compared with Playwright's CLI, Rvdder's median round took about 21% less time, cost about 29% less, and read about 30% fewer input tokens.
+Playwright's CLI can't launch the app, so its agent started the app with a debugging port, and stopped it again before running the test.
 In all 7 of its failed first test runs, the test never ran: the agent stopped the app with `pkill -f` in the same shell command as `npx playwright test`, and the pattern also matched that command's own shell, which exited with code 143.
+The prompt didn't say how to stop the app. In all 15 runs, the agent's `pkill -f` also killed its own shell; the 7 failed first runs are the ones that ran the test in the same command, and each test passed unchanged on the next run.
 Part of its extra input comes from its agent skill, which its prompt includes, so its prompt was about three times as long as Rvdder's.
 
-On these small apps, a plain Playwright script was still faster and cheaper: Rvdder's median round took about 26% longer, cost about 31% more, and read about 82% more input tokens.
+On these small apps, a plain Playwright script was still faster and cheaper: Rvdder's median round took about 27% longer, cost about 29% more, and read about 82% more input tokens.
 With a plain script, the agent read the app's source code, wrote the test without opening the app first, and ran it, in 4 to 9 tool calls per task.
 All 3 of its failed first test runs were in the notes task, with the locator `getByLabel('Note')`, which also matched the list labeled "Saved notes".
 One of its final tests failed in the fresh container: it clicked Save in the Preferences window, which closes the window, and the click failed when the window closed first.
-With Rvdder, the agent opened the app, acted on refs, and exported a spec with the locators that codegen picked, such as `getByRole('textbox', { name: 'Note' })`, then added assertions. The first test run passed every time.
-Most of Rvdder's extra cost comes from extra turns: after most actions, the agent spent a separate tool call reading the new snapshot.
+Every approach's test clicks the same Save button, so any of them can hit this race.
+With Rvdder, the agent opened the app, acted on refs, and exported a spec with the locators that codegen picked, such as `getByRole('textbox', { name: 'Note' })`, then added assertions. In the preferences task, it also rewrote how the spec waits for the second window. The first test run passed every time.
+Most of Rvdder's extra cost comes from extra turns: after opening the app and after each group of actions, the agent spent a separate tool call reading the new snapshot.
 In every Rvdder run, the agent also read the app's source code, which it couldn't do in full on a large app. The benchmark doesn't cover a large app.
 Five runs per approach are too few to show that the differences in first test runs are reliable.
 

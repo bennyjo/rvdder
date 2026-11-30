@@ -114,7 +114,7 @@ Each run writes these files to `<results folder>/<task>/`, with the project fold
 
 Median (range) of 5 rounds, each adding up one run of each task. Model and agent: claude-opus-5-5, 2.1.332 (Claude Code).
 
-[`results/2026-11-29/`](results/2026-11-29/) holds the first comparison, of the `notes` task with the `playwright` and `rvdder` approaches only, from before the results had a folder per task. Its full summary:
+[`results/2026-11-29/`](results/2026-11-29/) holds the first comparison, of the `notes` task with the `playwright` and `rvdder` approaches only, from before the results had a folder per task. Its summary:
 
 | Metric | playwright | rvdder |
 |---|---|---|
@@ -142,4 +142,4 @@ Median (range) of 5 runs per approach. Model and agent: claude-opus-5-5, 2.1.332
 - One model and one agent, so the results can differ for other agents.
 - Model output varies between runs, so the tables show the median and the range. Five runs per approach are too few to show that a difference such as 3 of 5 against 5 of 5 first test runs is reliable.
 - The check that a test asserts the outcome only looks for `expect(` and the task's expected values in the test files. It doesn't prove that the assertion is meaningful, and it doesn't show whether the agent completed the flow in the app before it wrote the test.
-- A failed first test run counts the same whether the test failed or never ran. In all 7 failed first test runs with Playwright's CLI, the agent stopped the app with `pkill -f` in the same command as `npx playwright test`, and the pattern also matched that command's own shell, so the test never ran.
+- A failed first test run counts the same whether the test failed or never ran. In all 7 failed first test runs with Playwright's CLI, the agent stopped the app with `pkill -f` in the same command as `npx playwright test`, and the pattern also matched that command's own shell, so the test never ran. The prompt gives the command that starts the app but none that stops it, and the agent's `pkill -f` killed its own shell in all 15 runs.
