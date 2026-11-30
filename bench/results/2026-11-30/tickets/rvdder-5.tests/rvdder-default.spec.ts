@@ -1,0 +1,28 @@
+import { test, expect, _electron as electron } from '@playwright/test';
+import path from 'node:path';
+
+test('creates a high-priority ticket with email updates', async ({}, testInfo) => {
+  // A fresh user-data folder, so the test doesn't depend on, or change, the app's real data.
+  const userDataDir = testInfo.outputPath('user-data');
+  const app = await electron.launch({
+    args: [`--user-data-dir=${userDataDir}`, path.join(__dirname, '..', 'app')],
+  });
+  try {
+    const window = await app.firstWindow();
+
+    await window.getByRole('textbox', { name: 'Summary' }).fill('Printer jam');
+    await window.getByLabel('Priority').selectOption('High');
+    await window.getByRole('checkbox', { name: 'Email me about updates' }).check();
+    await window.getByRole('button', { name: 'Create ticket' }).click();
+
+    const tickets = window.getByRole('list', { name: 'Open tickets' }).getByRole('listitem');
+    await expect(tickets).toHaveCount(1);
+    const ticket = tickets.filter({ hasText: 'Printer jam' });
+    await expect(ticket).toHaveCount(1);
+    await expect(ticket).toContainText('Priority: High');
+    await expect(ticket).toContainText('Email updates: on');
+    await expect(window.getByText('No open tickets.')).toBeHidden();
+  } finally {
+    await app.close();
+  }
+});

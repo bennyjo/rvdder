@@ -70,3 +70,12 @@ test('the committed results of the first comparison still load', () => {
   assert.equal(records.length, 10);
   assert.ok(records.every(r => r.task === 'notes' && typeof r.testChecksOutcome === 'boolean'));
 });
+
+test('the committed results of the three-approach comparison load with every task and approach', () => {
+  const records = loadRecords(path.join(bench, 'results', '2026-11-30'));
+  assert.equal(records.length, 45);
+  const { json } = summarize(records);
+  assert.deepEqual(Object.keys(json.tasks).sort(), ['notes', 'preferences', 'tickets']);
+  assert.deepEqual(Object.keys(json.allTasks).sort(), ['playwright', 'playwright-cli', 'rvdder']);
+  assert.ok(Object.values(json.allTasks).every(entry => entry.rounds === 5));
+});

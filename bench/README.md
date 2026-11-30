@@ -17,7 +17,7 @@ npm ci
 npm run bench -- --out bench/results/<date>
 ```
 
-This runs every task with every approach 5 times, which is 45 agent runs and takes about an hour and a half.
+This runs every task with every approach 5 times, which is 45 agent runs. On 2026-11-30 a full run took about 25 minutes, including the image build, and cost $6.76 at list price.
 At the end, it writes `summary.md`, the tables, and `summary.json`, the same numbers as data, into the results folder, and prints the tables.
 If a run stops partway, run the same command again: it skips the runs whose results exist.
 
@@ -57,7 +57,7 @@ The prompt is [`prompts/task.md`](prompts/task.md) with the task in place of `{{
 The only difference between the approaches is the tool paragraph that replaces `{{TOOL}}`:
 
 - `playwright`: [`prompts/playwright.md`](prompts/playwright.md), one sentence that points the agent at Playwright's `_electron` API.
-- `playwright-cli`: [`prompts/playwright-cli.md`](prompts/playwright-cli.md), Playwright's CLI attached to the app over the Chrome DevTools Protocol. It's the CLI that comes with the project's Playwright, as `playwright-cli` in the container. Playwright's CLI can't launch an Electron app, so the paragraph gives the command that starts the app with a debugging port, then says to run `playwright-cli attach --cdp=http://127.0.0.1:9222`. It includes the CLI's agent skill, `SKILL.md` from `playwright-core`, which `playwright-cli install --skills` would give an agent.
+- `playwright-cli`: [`prompts/playwright-cli.md`](prompts/playwright-cli.md), Playwright's CLI attached to the app over the Chrome DevTools Protocol. It's the CLI that comes with the project's Playwright, as `playwright-cli` in the container. Playwright's CLI can't launch an Electron app, so the paragraph gives the command that starts the app with a debugging port and without Chromium's sandbox, which can't start in the container outside Playwright's launcher, then says to run `playwright-cli attach --cdp=http://127.0.0.1:9222`. It includes the CLI's agent skill, `SKILL.md` from `playwright-core`, which `playwright-cli install --skills` would give an agent.
 - `rvdder`: [`prompts/rvdder.md`](prompts/rvdder.md), with the README's "Agent quick start" and "Commands" sections pasted in, because the model doesn't know Rvdder from its training.
 
 Each run's full prompt is saved next to its results.
@@ -97,6 +97,23 @@ Each run writes these files to `<results folder>/<task>/`, with the project fold
 
 ## Results
 
+[`results/2026-11-30/`](results/2026-11-30/) holds the runs behind the main README's table, with every task and approach. Its [`summary.md`](results/2026-11-30/summary.md) has a table for each task. Over all tasks:
+
+| Metric | playwright | playwright-cli | rvdder |
+|---|---|---|---|
+| Wall time (seconds) | 69 (64-118) | 111 (109-115) | 87 (81-101) |
+| Tool calls | 17 (13-21) | 27 (26-29) | 27 (26-29) |
+| Input tokens, including cache reads | 160k (143k-202k) | 416k (412k-512k) | 291k (277k-369k) |
+| Input tokens, excluding cache reads | 22k (20k-25k) | 46k (45k-47k) | 29k (29k-32k) |
+| Output tokens | 6k (5k-7k) | 7k (7k-8k) | 7k (6k-8k) |
+| Cost (USD, list price) | $0.32 ($0.29-$0.38) | $0.59 ($0.58-$0.63) | $0.42 ($0.41-$0.48) |
+| First test run passes | 12 of 15 | 8 of 15 | 15 of 15 |
+| Final test passes in a fresh container | 14 of 15 | 15 of 15 | 15 of 15 |
+| Test asserts the expected outcome | 15 of 15 | 15 of 15 | 15 of 15 |
+| App code unchanged | 15 of 15 | 15 of 15 | 15 of 15 |
+
+Median (range) of 5 rounds, each adding up one run of each task. Model and agent: claude-opus-5-5, 2.1.332 (Claude Code).
+
 [`results/2026-11-29/`](results/2026-11-29/) holds the first comparison, of the `notes` task with the `playwright` and `rvdder` approaches only, from before the results had a folder per task. Its full summary:
 
 | Metric | playwright | rvdder |
@@ -124,4 +141,5 @@ Median (range) of 5 runs per approach. Model and agent: claude-opus-5-5, 2.1.332
 - The apps are small, and their source code is small enough for an agent to read in full. The results show what each approach costs on small tasks like these, not on a large app.
 - One model and one agent, so the results can differ for other agents.
 - Model output varies between runs, so the tables show the median and the range. Five runs per approach are too few to show that a difference such as 3 of 5 against 5 of 5 first test runs is reliable.
-- The check that a test asserts the outcome only looks for `expect(` and the task's expected values in the test files. It doesn't prove that the assertion is meaningful.
+- The check that a test asserts the outcome only looks for `expect(` and the task's expected values in the test files. It doesn't prove that the assertion is meaningful, and it doesn't show whether the agent completed the flow in the app before it wrote the test.
+- A failed first test run counts the same whether the test failed or never ran. In all 7 failed first test runs with Playwright's CLI, the agent stopped the app with `pkill -f` in the same command as `npx playwright test`, and the pattern also matched that command's own shell, so the test never ran.
