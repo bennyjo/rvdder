@@ -34,27 +34,21 @@ An attached session uses the app's own data and can't see its main process.
 
 ### Measured comparison
 
-A headless Claude Code agent, with the `claude-opus-5-5` model, did three tasks five times each in three ways: with a plain Playwright script, with Playwright's CLI attached to the app over its debugging port, and with Rvdder.
+A headless Claude Code agent, with the `claude-opus-5-5` model, did three tasks five times each in two ways: with a plain Playwright script and with Rvdder.
 Each task was to do something through an app's user interface, confirm the result, and leave a Playwright test that replays the flow and checks the result.
 The tasks were adding a note in a one-window app, saving a setting in a second window that then closes, and filling a form with a select and a checkbox.
 The apps and every command that the agent ran were in a Linux container with a virtual display.
 The [`bench/`](bench/) folder has the method, the script to run it again, and the raw transcripts.
 
-| All three tasks, median (range) of 5 rounds | Plain Playwright script | Playwright CLI, attached | Rvdder |
-|---|---|---|---|
-| Wall time (seconds) | 69 (64-118) | 111 (109-115) | 87 (81-101) |
-| Tool calls | 17 (13-21) | 27 (26-29) | 27 (26-29) |
-| Input tokens, including cache reads | 160k (143k-202k) | 416k (412k-512k) | 291k (277k-369k) |
-| Output tokens | 6k (5k-7k) | 7k (7k-8k) | 7k (6k-8k) |
-| Cost (USD, list price) | $0.32 ($0.29-$0.38) | $0.59 ($0.58-$0.63) | $0.42 ($0.41-$0.48) |
-| First test run passes | 12 of 15 | 8 of 15 | 15 of 15 |
-| Final test passes in a fresh container | 14 of 15 | 15 of 15 | 15 of 15 |
-
-Compared with Playwright's CLI, Rvdder's median round took about 21% less time, cost about 29% less, and read about 30% fewer input tokens.
-Playwright's CLI can't launch the app, so its agent started the app with a debugging port, and stopped it again before running the test.
-In all 7 of its failed first test runs, the test never ran: the agent stopped the app with `pkill -f` in the same shell command as `npx playwright test`, and the pattern also matched that command's own shell, which exited with code 143.
-The prompt didn't say how to stop the app. In all 15 runs, the agent's `pkill -f` also killed its own shell; the 7 failed first runs are the ones that ran the test in the same command, and each test passed unchanged on the next run.
-Part of its extra input comes from its agent skill, which its prompt includes, so its prompt was about three times as long as Rvdder's.
+| All three tasks, median (range) of 5 rounds | Plain Playwright script | Rvdder |
+|---|---|---|
+| Wall time (seconds) | 69 (64-118) | 87 (81-101) |
+| Tool calls | 17 (13-21) | 27 (26-29) |
+| Input tokens, including cache reads | 160k (143k-202k) | 291k (277k-369k) |
+| Output tokens | 6k (5k-7k) | 7k (6k-8k) |
+| Cost (USD, list price) | $0.32 ($0.29-$0.38) | $0.42 ($0.41-$0.48) |
+| First test run passes | 12 of 15 | 15 of 15 |
+| Final test passes in a fresh container | 14 of 15 | 15 of 15 |
 
 On these small apps, a plain Playwright script was still faster and cheaper: Rvdder's median round took about 27% longer, cost about 29% more, and read about 82% more input tokens.
 With a plain script, the agent read the app's source code, wrote the test without opening the app first, and ran it, in 4 to 9 tool calls per task.
