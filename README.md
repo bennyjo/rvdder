@@ -6,8 +6,8 @@ When a coding agent already knows how your app behaves, a plain Playwright scrip
 Rvdder is for when the agent has to find out.
 The agent opens your Electron app once, explores it with short shell commands, sees what the app shows and prints, and keeps the flow as a Playwright test that you can review and commit.
 
-In a benchmark of three tasks on small Electron apps, five runs each, the agent's first test run passed 15 of 15 times with Rvdder, 12 of 15 times with a plain Playwright script, and 8 of 15 times with Playwright's CLI.
-Compared with Playwright's CLI, Rvdder also took about 22% less time and cost about 29% less.
+In a benchmark of three tasks on small Electron apps, five runs each, the agent's first test run passed 15 of 15 times with Rvdder and 12 of 15 times with a plain Playwright script.
+Compared with Playwright's CLI, Rvdder took about 21% less time and cost about 29% less.
 See [Measured comparison](#measured-comparison).
 
 The agent reads an aria snapshot of the window and acts on elements by their refs, such as `e5`.
