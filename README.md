@@ -54,7 +54,7 @@ On these small apps, a plain Playwright script was still faster and cheaper: Rvd
 With a plain script, the agent read the app's source code, wrote the test without opening the app first, and ran it, in 4 to 9 tool calls per task.
 All 3 of its failed first test runs were in the notes task, with the locator `getByLabel('Note')`, which also matched the list labeled "Saved notes".
 One of its final tests failed in the fresh container: it clicked Save in the Preferences window, which closes the window, and the click failed when the window closed first.
-Every approach's test clicks the same Save button, so any of them can hit this race.
+Both approaches' tests click the same Save button, so either can hit this race.
 With Rvdder, the agent opened the app, acted on refs, and exported a spec with the locators that codegen picked, such as `getByRole('textbox', { name: 'Note' })`, then added assertions. In the preferences task, it also rewrote how the spec waits for the second window. The first test run passed every time.
 Most of Rvdder's extra cost comes from extra turns: after opening the app and after each group of actions, the agent spent a separate tool call reading the new snapshot.
 In every Rvdder run, the agent also read the app's source code, which it couldn't do in full on a large app. The benchmark doesn't cover a large app.
