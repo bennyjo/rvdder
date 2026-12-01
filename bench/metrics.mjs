@@ -1,13 +1,17 @@
 // Reads the benchmark's metrics from a Claude Code stream-json transcript.
 
 const blocked = /PreToolUse:\w+ hook error: Blocked/;
+// A shell command that runs the tool that drives the app: Rvdder or Playwright's CLI.
+const driver = /(^|[\s'"(;&|])(rvdder|playwright-cli|playwright cli)\s/;
 
 /**
  * Whether a test run passed. A pipe, as in `npx playwright test | tail`, hides the exit code,
- * so the output must also report passed tests and no failed ones.
+ * so the output must also report passed tests and no failed or flaky ones. The text is JSON, where a
+ * newline is the two characters `\n`, so a count that starts a line follows a letter: the patterns
+ * can't start with a word boundary.
  */
-function passed(result) {
-  return !!result && !result.error && /\b\d+ passed\b/.test(result.text) && !/\b\d+ (failed|flaky)\b/.test(result.text);
+export function passed(result) {
+  return !!result && !result.error && /\d+ passed\b/.test(result.text) && !/\d+ (failed|flaky)\b/.test(result.text);
 }
 
 /** Returns the metrics of one run's transcript. */
@@ -39,6 +43,8 @@ export function metrics(transcript) {
   return {
     toolCalls: toolCalls.length,
     shellCommands: toolCalls.filter(call => call.name === 'Bash').length,
+    driverCommands: toolCalls.filter(call => call.name === 'Bash' && driver.test(call.input?.command ?? '') && !isBlocked(call)).length,
+    toolResultChars: [...results.values()].reduce((total, result) => total + result.text.length, 0),
     failedToolCalls: failed.length,
     blockedToolCalls: toolCalls.filter(isBlocked).length,
     testRuns: testRuns.length,

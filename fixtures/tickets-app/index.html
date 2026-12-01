@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+    <link href="./styles.css" rel="stylesheet">
+    <title>Support tickets</title>
+  </head>
+  <body>
+    <main>
+      <h1>Support tickets</h1>
+      <form id="ticket-form" novalidate>
+        <label for="summary">Summary</label>
+        <input id="summary" type="text" autocomplete="off">
+        <p id="summary-error" class="error" hidden>Enter a summary.</p>
+        <label for="priority">Priority</label>
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="normal" selected>Normal</option>
+          <option value="high">High</option>
+          <option value="urgent">Urgent</option>
+        </select>
+        <label class="check"><input id="notify" type="checkbox"> Email me about updates</label>
+        <button type="submit">Create ticket</button>
+      </form>
+      <h2>Open tickets</h2>
+      <p id="empty">No open tickets.</p>
+      <ul id="tickets" aria-label="Open tickets"></ul>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

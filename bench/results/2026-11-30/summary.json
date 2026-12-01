@@ -1,0 +1,912 @@
+{
+  "tasks": {
+    "notes": {
+      "playwright": {
+        "runs": 5,
+        "wallMs": {
+          "median": 26451,
+          "min": 17334,
+          "max": 26998,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 8,
+          "min": 4,
+          "max": 8,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 5,
+          "min": 3,
+          "max": 5,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 1,
+          "min": 0,
+          "max": 1,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 1,
+          "min": 0,
+          "max": 1,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 2,
+          "min": 1,
+          "max": 2,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 65703,
+          "min": 38726,
+          "max": 66962,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 8379,
+          "min": 6005,
+          "max": 8581,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2364,
+          "min": 1373,
+          "max": 2561,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 6250,
+          "min": 4058,
+          "max": 6770,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.126886,
+          "min": 0.0834722,
+          "max": 0.1296688,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 2,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      },
+      "playwright-cli": {
+        "runs": 5,
+        "wallMs": {
+          "median": 34118,
+          "min": 31532,
+          "max": 37611,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 8,
+          "min": 8,
+          "max": 10,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 7,
+          "min": 7,
+          "max": 9,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 2,
+          "min": 1,
+          "max": 2,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 123373,
+          "min": 120519,
+          "max": 161588,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 14836,
+          "min": 14053,
+          "max": 15258,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2167,
+          "min": 2154,
+          "max": 3014,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 6698,
+          "min": 6031,
+          "max": 7268,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.1836794,
+          "min": 0.17698120000000003,
+          "max": 0.211282,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 2,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      },
+      "rvdder": {
+        "runs": 5,
+        "wallMs": {
+          "median": 27206,
+          "min": 25993,
+          "max": 28753,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 4,
+          "min": 4,
+          "max": 6,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 3,
+          "min": 3,
+          "max": 4,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 100768,
+          "min": 86751,
+          "max": 113328,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 9394,
+          "min": 9321,
+          "max": 9828,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2235,
+          "min": 2124,
+          "max": 2359,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 5139,
+          "min": 5082,
+          "max": 6364,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.13748020000000002,
+          "min": 0.13312739999999998,
+          "max": 0.146432,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 5,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      }
+    },
+    "preferences": {
+      "playwright": {
+        "runs": 5,
+        "wallMs": {
+          "median": 28386,
+          "min": 25364,
+          "max": 71547,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 5,
+          "min": 5,
+          "max": 9,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 4,
+          "min": 4,
+          "max": 7,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 2,
+          "min": 1,
+          "max": 5,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 54805,
+          "min": 53658,
+          "max": 96841,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 8143,
+          "min": 7657,
+          "max": 10004,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2553,
+          "min": 1915,
+          "max": 3394,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 6913,
+          "min": 6597,
+          "max": 9116,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.12539699999999998,
+          "min": 0.10871620000000001,
+          "max": 0.16521539999999998,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 5,
+        "testPasses": 4,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      },
+      "playwright-cli": {
+        "runs": 5,
+        "wallMs": {
+          "median": 44706,
+          "min": 40788,
+          "max": 47146,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 10,
+          "min": 9,
+          "max": 11,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 9,
+          "min": 8,
+          "max": 10,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 4,
+          "min": 4,
+          "max": 5,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 1,
+          "min": 1,
+          "max": 2,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 168414,
+          "min": 144154,
+          "max": 209693,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 16550,
+          "min": 15531,
+          "max": 17288,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2992,
+          "min": 2706,
+          "max": 3099,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 8963,
+          "min": 7911,
+          "max": 9706,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.22254079999999998,
+          "min": 0.2040286,
+          "max": 0.23280299999999998,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 5,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      },
+      "rvdder": {
+        "runs": 5,
+        "wallMs": {
+          "median": 31647,
+          "min": 30552,
+          "max": 47691,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 9,
+          "min": 8,
+          "max": 11,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 6,
+          "min": 5,
+          "max": 10,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 5,
+          "min": 4,
+          "max": 5,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 1,
+          "min": 1,
+          "max": 2,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 102963,
+          "min": 88132,
+          "max": 154108,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 10215,
+          "min": 10003,
+          "max": 12488,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2283,
+          "min": 2042,
+          "max": 3598,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 6220,
+          "min": 6093,
+          "max": 9496,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.1456662,
+          "min": 0.13939200000000002,
+          "max": 0.20010000000000003,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 5,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      }
+    },
+    "tickets": {
+      "playwright": {
+        "runs": 5,
+        "wallMs": {
+          "median": 18329,
+          "min": 16474,
+          "max": 19434,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 39113,
+          "min": 39036,
+          "max": 50064,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 6200,
+          "min": 6129,
+          "max": 6384,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 1466,
+          "min": 1407,
+          "max": 1610,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 4637,
+          "min": 4625,
+          "max": 4673,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.0859214,
+          "min": 0.08421220000000001,
+          "max": 0.089813,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 5,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      },
+      "playwright-cli": {
+        "runs": 5,
+        "wallMs": {
+          "median": 32802,
+          "min": 30586,
+          "max": 34019,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 8,
+          "min": 8,
+          "max": 9,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 7,
+          "min": 7,
+          "max": 8,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 1,
+          "min": 1,
+          "max": 2,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 2,
+          "min": 1,
+          "max": 2,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 122700,
+          "min": 120557,
+          "max": 141571,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 14625,
+          "min": 14161,
+          "max": 14853,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2200,
+          "min": 1971,
+          "max": 2250,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 7256,
+          "min": 6598,
+          "max": 7554,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.183559,
+          "min": 0.1739312,
+          "max": 0.18810359999999998,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 1,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      },
+      "rvdder": {
+        "runs": 5,
+        "wallMs": {
+          "median": 25077,
+          "min": 24684,
+          "max": 28428,
+          "n": 5
+        },
+        "toolCalls": {
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "n": 5
+        },
+        "shellCommands": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "n": 5
+        },
+        "driverCommands": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 5
+        },
+        "failedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "blockedToolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "testRuns": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "inputTokens": {
+          "median": 87515,
+          "min": 86414,
+          "max": 101945,
+          "n": 5
+        },
+        "uncachedInputTokens": {
+          "median": 9517,
+          "min": 9364,
+          "max": 9613,
+          "n": 5
+        },
+        "outputTokens": {
+          "median": 2170,
+          "min": 2063,
+          "max": 2222,
+          "n": 5
+        },
+        "toolResultChars": {
+          "median": 5690,
+          "min": 5398,
+          "max": 5693,
+          "n": 5
+        },
+        "costUsd": {
+          "median": 0.1358176,
+          "min": 0.1318798,
+          "max": 0.1368684,
+          "n": 5
+        },
+        "otherScripts": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "firstTestRunPassed": 5,
+        "testPasses": 5,
+        "testChecksOutcome": 5,
+        "appUnchanged": 5
+      }
+    }
+  },
+  "allTasks": {
+    "playwright": {
+      "rounds": 5,
+      "runs": 15,
+      "wallMs": {
+        "median": 68859,
+        "min": 64049,
+        "max": 117516,
+        "n": 5
+      },
+      "toolCalls": {
+        "median": 17,
+        "min": 13,
+        "max": 21,
+        "n": 5
+      },
+      "inputTokens": {
+        "median": 159656,
+        "min": 143098,
+        "max": 201657,
+        "n": 5
+      },
+      "uncachedInputTokens": {
+        "median": 22438,
+        "min": 20277,
+        "max": 24669,
+        "n": 5
+      },
+      "outputTokens": {
+        "median": 5814,
+        "min": 4924,
+        "max": 7410,
+        "n": 5
+      },
+      "costUsd": {
+        "median": 0.3231076,
+        "min": 0.2877548,
+        "max": 0.38080559999999997,
+        "n": 5
+      },
+      "firstTestRunPassed": 12,
+      "testPasses": 14,
+      "testChecksOutcome": 15,
+      "appUnchanged": 15
+    },
+    "playwright-cli": {
+      "rounds": 5,
+      "runs": 15,
+      "wallMs": {
+        "median": 110560,
+        "min": 108985,
+        "max": 115410,
+        "n": 5
+      },
+      "toolCalls": {
+        "median": 27,
+        "min": 26,
+        "max": 29,
+        "n": 5
+      },
+      "inputTokens": {
+        "median": 415989,
+        "min": 411702,
+        "max": 511572,
+        "n": 5
+      },
+      "uncachedInputTokens": {
+        "median": 45961,
+        "min": 44758,
+        "max": 46869,
+        "n": 5
+      },
+      "outputTokens": {
+        "median": 7352,
+        "min": 7172,
+        "max": 8226,
+        "n": 5
+      },
+      "costUsd": {
+        "median": 0.585143,
+        "min": 0.5776202,
+        "max": 0.6321885999999999,
+        "n": 5
+      },
+      "firstTestRunPassed": 8,
+      "testPasses": 15,
+      "testChecksOutcome": 15,
+      "appUnchanged": 15
+    },
+    "rvdder": {
+      "rounds": 5,
+      "runs": 15,
+      "wallMs": {
+        "median": 87281,
+        "min": 81260,
+        "max": 101128,
+        "n": 5
+      },
+      "toolCalls": {
+        "median": 27,
+        "min": 26,
+        "max": 29,
+        "n": 5
+      },
+      "inputTokens": {
+        "median": 291180,
+        "min": 276786,
+        "max": 369381,
+        "n": 5
+      },
+      "uncachedInputTokens": {
+        "median": 29129,
+        "min": 28937,
+        "max": 31833,
+        "n": 5
+      },
+      "outputTokens": {
+        "median": 6718,
+        "min": 6476,
+        "max": 8020,
+        "n": 5
+      },
+      "costUsd": {
+        "median": 0.4167474,
+        "min": 0.4129286,
+        "max": 0.48234960000000004,
+        "n": 5
+      },
+      "firstTestRunPassed": 15,
+      "testPasses": 15,
+      "testChecksOutcome": 15,
+      "appUnchanged": 15
+    }
+  },
+  "models": [
+    "claude-opus-5-5, 2.1.332 (Claude Code)"
+  ]
+}

@@ -52,10 +52,10 @@ function allowedCommand(command) {
   const list = words(command ?? '');
   if (!list || list[0] !== 'docker' || list[1] !== 'exec')
     return false;
-  // Options before the container name: only -w <dir> and -e <VAR=value>.
+  // Options before the container name: only -d, -w <dir>, and -e <VAR=value>. The command still runs in the container.
   let i = 2;
-  while (list[i] === '-w' || list[i] === '-e')
-    i += 2;
+  while (['-d', '-w', '-e'].includes(list[i]))
+    i += list[i] === '-d' ? 1 : 2;
   return list[i] === 'bench' && list.length > i + 1;
 }
 

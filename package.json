@@ -32,7 +32,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "npm run build && playwright test"
+    "test": "npm run build && playwright test",
+    "test:bench": "node --test \"bench/test/*.test.mjs\"",
+    "bench": "node bench/run.mjs"
   },
   "peerDependencies": {
     "playwright-core": "^1.64.0"

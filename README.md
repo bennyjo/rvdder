@@ -34,31 +34,31 @@ Rvdder can also [attach to a running app](#attach-to-a-running-app), such as a p
 
 ### Measured comparison
 
-A headless Claude Code agent, with the `claude-opus-5-5` model, did the same task on the sample app five times with plain Playwright and five times with Rvdder.
-The task was to add a note through the app's user interface, confirm that it appears, and leave a Playwright test that replays the flow and checks for the note.
-The app and every command that the agent ran were in a Linux container with a virtual display.
+A headless Claude Code agent, with the `claude-opus-5-5` model, did three tasks five times each in two ways: with a plain Playwright script and with Rvdder.
+Each task was to do something through an app's user interface, confirm the result, and leave a Playwright test that replays the flow and checks the result.
+The tasks were adding a note in a one-window app, saving a setting in a second window that then closes, and filling a form with a select and a checkbox.
+The apps and every command that the agent ran were in a Linux container with a virtual display.
 The [`bench/`](bench/) folder has the method, the script to run it again, and the raw transcripts.
 
-| Median (range) of 5 runs | Plain Playwright | Rvdder |
+| All three tasks, median (range) of 5 rounds | Plain Playwright script | Rvdder |
 |---|---|---|
-| Wall time (seconds) | 24 (16-30) | 27 (24-38) |
-| Tool calls | 6 (4-9) | 9 (8-10) |
-| Input tokens, including cache reads | 63k (40k-78k) | 94k (82k-135k) |
-| Output tokens | 2k (1k-2k) | 2k (2k-2k) |
-| Cost (USD, list price) | $0.10 ($0.08-$0.13) | $0.13 ($0.12-$0.14) |
-| First test run passes | 3 of 5 | 5 of 5 |
-| Final test passes and checks for the note | 5 of 5 | 5 of 5 |
+| Wall time (seconds) | 69 (64-118) | 87 (81-101) |
+| Tool calls | 17 (13-21) | 27 (26-29) |
+| Input tokens, including cache reads | 160k (143k-202k) | 291k (277k-369k) |
+| Output tokens | 6k (5k-7k) | 7k (6k-8k) |
+| Cost (USD, list price) | $0.32 ($0.29-$0.38) | $0.42 ($0.41-$0.48) |
+| First test run passes | 12 of 15 | 15 of 15 |
+| Final test passes in a fresh container | 14 of 15 | 15 of 15 |
 
-On this small app, plain Playwright was faster and cheaper: Rvdder's median run took about 12% longer, cost about 27% more, and read about 49% more input tokens.
-In every plain Playwright run, the agent read the app's source code and wrote the test without opening the app first.
-In two of those runs, the first test run failed because the locator `getByLabel('Note')` also matched the list labeled "Saved notes", and the agent fixed the locator after it read the error.
-With Rvdder, the agent opened the app, acted on refs, and exported a spec with the locators that codegen picked, such as `getByRole('textbox', { name: 'Note' })`.
-It then added the assertions, and the first test run passed every time.
-Five runs per approach are too few to show that this difference in first test runs is reliable.
-In all five Rvdder runs, the agent also read some of the app's source code.
-Part of Rvdder's extra input comes from its documentation, which its prompt includes.
-The benchmark doesn't cover a larger app, whose source code an agent can't read in full.
-It also compares Rvdder with a plain Playwright script, not with Playwright's CLI, which also prints a codegen locator for each action but needs the app started with a debugging port.
+On these small apps, a plain Playwright script was still faster and cheaper: Rvdder's median round took about 27% longer, cost about 29% more, and read about 82% more input tokens.
+With a plain script, the agent read the app's source code, wrote the test without opening the app first, and ran it, in 4 to 9 tool calls per task.
+All 3 of its failed first test runs were in the notes task, with the locator `getByLabel('Note')`, which also matched the list labeled "Saved notes".
+One of its final tests failed in the fresh container: it clicked Save in the Preferences window, which closes the window, and the click failed when the window closed first.
+Both approaches' tests click the same Save button, so either can hit this race.
+With Rvdder, the agent opened the app, acted on refs, and exported a spec with the locators that codegen picked, such as `getByRole('textbox', { name: 'Note' })`, then added assertions. In the preferences task, it also rewrote how the spec waits for the second window. The first test run passed every time.
+Most of Rvdder's extra cost comes from extra turns: after opening the app and after each group of actions, the agent spent a separate tool call reading the new snapshot.
+In every Rvdder run, the agent also read the app's source code, which it couldn't do in full on a large app. The benchmark doesn't cover a large app.
+Five runs per approach are too few to show that the differences in first test runs are reliable.
 
 ### Other tools
 
@@ -337,11 +337,13 @@ npm run build
 npm run typecheck
 npm run lint
 npm test            # builds, then runs the tests with @playwright/test
+npm run test:bench  # unit-tests the benchmark harness, without starting an app
 ```
 
 On Linux without a display, run the tests under `xvfb-run`.
 The test apps that open windows show them without taking focus and stay out of the macOS Dock, so you can keep working while the tests run.
 A new test app does the same: in `tests/cli.spec.ts`, start its main process with `quietApp` and open its windows with `openWindow()`.
+To measure how a change affects agents that use Rvdder, run the benchmark in [`bench/`](bench/README.md).
 The `fixtures/splash-app` app shows a splash window, then replaces it with its main window after 5 seconds.
 The sample app in `fixtures/sample-app` starts from [`electron/minimal-repro`](https://github.com/electron/minimal-repro), which is dedicated to the public domain under CC0-1.0.
 

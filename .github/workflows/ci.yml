@@ -27,6 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      - run: npm run test:bench
 
   test:
     # The branch rule requires the check "Test (ubuntu-latest)", so the Node.js 24 jobs keep the OS-only name.

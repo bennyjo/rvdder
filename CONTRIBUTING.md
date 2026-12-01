@@ -30,6 +30,7 @@ Agreeing on the approach before you write code saves you from reworking a pull r
 1. Update the README when your change affects how people use Rvdder.
 1. Run the same checks that CI runs: build, typecheck, lint, and test.
    The Development section of the [README](README.md) lists the commands.
+1. If your change affects what an agent sees or does with Rvdder, such as a command, its output, or the README's agent quick start, run the benchmark in [`bench/`](bench/README.md) and paste its `summary.md` tables into the pull request.
 1. Open a pull request against `main` and fill in the template.
 
 CI runs the typecheck, lint, and test jobs on every pull request and on every push to `main`.
